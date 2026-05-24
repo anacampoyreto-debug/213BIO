@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Página 213 - Medidas de sostenibilidad</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#eef6fb;
+margin:0;
+color:#1f2937;
+}
+
+header{
+background:#166534;
+color:white;
+padding:26px;
+text-align:center;
+}
+
+main{
+max-width:1150px;
+margin:auto;
+padding:24px;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:22px;
+margin-bottom:22px;
+box-shadow:0 4px 14px #0001;
+border-left:9px solid #57cc99;
+}
+
+.card.orange{border-left-color:#f59e0b;}
+.card.blue{border-left-color:#3b82f6;}
+.card.red{border-left-color:#ef4444;}
+
+h2{
+margin-top:0;
+color:#17456b;
+}
+
+input,select,textarea{
+width:100%;
+box-sizing:border-box;
+padding:11px;
+border:1px solid #cbd5e1;
+border-radius:10px;
+margin:8px 0 12px;
+font-size:15px;
+}
+
+textarea{
+min-height:85px;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:0;
+border-radius:10px;
+padding:10px 16px;
+font-weight:700;
+cursor:pointer;
+margin:5px 5px 8px 0;
+}
+
+.hidden{
+display:none;
+background:#eef6ff;
+border-radius:12px;
+padding:12px;
+margin-top:8px;
+}
+
+.ok{
+color:#15803d;
+font-weight:700;
+}
+
+.bad{
+color:#b91c1c;
+font-weight:700;
+}
+
+pre{
+white-space:pre-wrap;
+background:#f8fafc;
+border-radius:12px;
+padding:14px;
+}
+
+.score{
+font-size:22px;
+font-weight:800;
+color:#17456b;
+}
+
+</style>
+
+<script>
+
+let score=0;
+let total=0;
+let done={};
+
+function norm(s){
+return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+}
+
+function show(id){
+document.getElementById(id).style.display='block';
+}
+
+function checkText(id,answers,fb){
+
+if(done[id]) return;
+
+total++;
+
+const val=norm(document.getElementById(id).value);
+
+let ok=answers.some(a=>val.includes(norm(a)));
+
+const out=document.getElementById(fb);
+
+if(ok){
+score++;
+out.innerHTML='✅ Correcto';
+out.className='hidden ok';
+}else{
+out.innerHTML='❌ Revisa palabras clave.';
+out.className='hidden bad';
+}
+
+out.style.display='block';
+done[id]=true;
+updateScore();
+}
+
+function checkSelect(id,answer,fb){
+
+if(done[id]) return;
+
+total++;
+
+const val=document.getElementById(id).value;
+
+const out=document.getElementById(fb);
+
+if(val===answer){
+score++;
+out.innerHTML='✅ Correcto';
+out.className='hidden ok';
+}else{
+out.innerHTML='❌ Revisa.';
+out.className='hidden bad';
+}
+
+out.style.display='block';
+done[id]=true;
+updateScore();
+}
+
+function updateScore(){
+document.getElementById('score').innerText=score+' / '+total;
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>🌍 Página 213 - Medidas de sostenibilidad</h1>
+<p>Comprende cómo reducir emisiones y qué son las emisiones netas cero.</p>
+</header>
+
+<main>
+
+<div class="card blue">
+
+<h2>1️⃣ Infografía central</h2>
+
+<pre>
+REDUCCIÓN DE EMISIONES
+
+❌ demasiados GEI
+✅ menos contaminación
+
+OBJETIVO:
+⚖️ emisiones netas cero
+</pre>
+
+</div>
+
+<div class="card">
+
+<h2>2️⃣ Esquema semivacío</h2>
+
+<p>GEI significa gases de efecto __________.</p>
+
+<input id="q1">
+
+<button onclick="checkText('q1',['invernadero'],'f1')">
+COMPROBAR
+</button>
+
+<button onclick="show('r1')">
+MOSTRAR
+</button>
+
+<div id="f1" class="hidden"></div>
+
+<div id="r1" class="hidden">
+✅ invernadero
+</div>
+
+<hr>
+
+<p>Las emisiones netas cero buscan equilibrar GEI emitidos y GEI __________.</p>
+
+<input id="q2">
+
+<button onclick="checkText('q2',['retirados','absorbidos'],'f2')">
+COMPROBAR
+</button>
+
+<button onclick="show('r2')">
+MOSTRAR
+</button>
+
+<div id="f2" class="hidden"></div>
+
+<div id="r2" class="hidden">
+✅ retirados o absorbidos
+</div>
+
+</div>
+
+<div class="card orange">
+
+<h2>3️⃣ Respuesta profesora</h2>
+
+<p>👇 Explicación importante para examen</p>
+
+<button onclick="show('r3')">
+MOSTRAR RESPUESTA
+</button>
+
+<div id="r3" class="hidden">
+Las emisiones netas cero consisten en equilibrar la cantidad de GEI emitidos con la cantidad retirada de la atmósfera.
+</div>
+
+<hr>
+
+<p>👇 Traducción sencilla</p>
+
+<button onclick="show('r4')">
+MOSTRAR IDEA SIMPLE
+</button>
+
+<div id="r4" class="hidden">
+👉 Emitir solo lo que la naturaleza puede absorber.
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>4️⃣ Relaciona solución y efecto</h2>
+
+<p>Plantar árboles →</p>
+
+<select id="s1">
+<option>Selecciona...</option>
+<option>Absorber GEI</option>
+<option>Aumentar contaminación</option>
+<option>Destruir ecosistemas</option>
+</select>
+
+<button onclick="checkSelect('s1','Absorber GEI','fs1')">
+COMPROBAR
+</button>
+
+<div id="fs1" class="hidden"></div>
+
+<hr>
+
+<p>Usar energías renovables →</p>
+
+<select id="s2">
+<option>Selecciona...</option>
+<option>Reducir emisiones</option>
+<option>Emitir más CO₂</option>
+<option>Destruir bosques</option>
+</select>
+
+<button onclick="checkSelect('s2','Reducir emisiones','fs2')">
+COMPROBAR
+</button>
+
+<div id="fs2" class="hidden"></div>
+
+</div>
+
+<div class="card blue">
+
+<h2>5️⃣ Interpreta el esquema</h2>
+
+<p>¿Qué significa “emisiones netas cero”?</p>
+
+<textarea id="q3"></textarea>
+
+<button onclick="checkText('q3',['equilibrar','emitidos','atmósfera','retirados'],'f3')">
+COMPROBAR
+</button>
+
+<button onclick="show('r5')">
+MOSTRAR RESPUESTA PROFESORA
+</button>
+
+<div id="f3" class="hidden"></div>
+
+<div id="r5" class="hidden">
+✅ Equilibrar los GEI emitidos con los GEI retirados de la atmósfera.
+</div>
+
+</div>
+
+<div class="card red">
+
+<h2>6️⃣ Detecta el error</h2>
+
+<p>“El transporte eléctrico aumenta las emisiones.”</p>
+
+<textarea id="q4"></textarea>
+
+<button onclick="checkText('q4',['reduce','menos emisiones','electrico'],'f4')">
+COMPROBAR
+</button>
+
+<button onclick="show('r6')">
+MOSTRAR CORRECCIÓN
+</button>
+
+<div id="f4" class="hidden"></div>
+
+<div id="r6" class="hidden">
+❌ Error: el transporte eléctrico ayuda a reducir emisiones.
+</div>
+
+</div>
+
+<div class="card orange">
+
+<h2>7️⃣ Ejemplos reales</h2>
+
+<p>Usar energía solar →</p>
+
+<select id="s3">
+<option>Selecciona...</option>
+<option>Reduce emisiones</option>
+<option>Aumenta emisiones</option>
+</select>
+
+<button onclick="checkSelect('s3','Reduce emisiones','fs3')">
+COMPROBAR
+</button>
+
+<div id="fs3" class="hidden"></div>
+
+<hr>
+
+<p>Talar bosques →</p>
+
+<select id="s4">
+<option>Selecciona...</option>
+<option>Ayuda al clima</option>
+<option>Empeora el problema</option>
+</select>
+
+<button onclick="checkSelect('s4','Empeora el problema','fs4')">
+COMPROBAR
+</button>
+
+<div id="fs4" class="hidden"></div>
+
+<hr>
+
+<p>¿Por qué plantar árboles ayuda al planeta?</p>
+
+<textarea id="q5"></textarea>
+
+<button onclick="checkText('q5',['absorber','co2','gei','atmósfera'],'f5')">
+COMPROBAR
+</button>
+
+<button onclick="show('r7')">
+MOSTRAR IDEA
+</button>
+
+<div id="f5" class="hidden"></div>
+
+<div id="r7" class="hidden">
+💡 Porque los árboles absorben CO₂ y otros GEI.
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>8️⃣ Futuro vs presente</h2>
+
+<p>¿Qué ocurrirá si seguimos aumentando los GEI?</p>
+
+<textarea id="q6"></textarea>
+
+<button onclick="checkText('q6',['calentamiento','climático','temperatura','contaminación'],'f6')">
+COMPROBAR
+</button>
+
+<button onclick="show('r8')">
+MOSTRAR IDEA
+</button>
+
+<div id="f6" class="hidden"></div>
+
+<div id="r8" class="hidden">
+🌍 Aumentará el calentamiento global y el cambio climático.
+</div>
+
+</div>
+
+<div class="card blue">
+
+<h2>9️⃣ Acciones cotidianas</h2>
+
+<p>Marca acciones que ayudan al planeta:</p>
+
+<select id="s5">
+<option>Selecciona...</option>
+<option>Usar bicicleta</option>
+<option>Desperdiciar electricidad</option>
+<option>Quemar basura</option>
+</select>
+
+<button onclick="checkSelect('s5','Usar bicicleta','fs5')">
+COMPROBAR
+</button>
+
+<div id="fs5" class="hidden"></div>
+
+<hr>
+
+<p>Inventa una acción que reduzca emisiones.</p>
+
+<textarea></textarea>
+
+<button onclick="show('r9')">
+DAR IDEA
+</button>
+
+<div id="r9" class="hidden">
+💡 Usar transporte público, reciclar o plantar árboles.
+</div>
+
+</div>
+
+<div class="card red">
+
+<h2>🔟 Examen final con puntuación</h2>
+
+<p>1. ¿Qué significa GEI?</p>
+
+<input id="e1">
+
+<button onclick="checkText('e1',['gases de efecto invernadero'],'fe1')">
+COMPROBAR
+</button>
+
+<div id="fe1" class="hidden"></div>
+
+<hr>
+
+<p>2. Explica qué son las emisiones netas cero.</p>
+
+<textarea id="e2"></textarea>
+
+<button onclick="checkText('e2',['equilibrar','emitidos','retirados'],'fe2')">
+COMPROBAR
+</button>
+
+<button onclick="show('re2')">
+RESPUESTA MODELO
+</button>
+
+<div id="fe2" class="hidden"></div>
+
+<div id="re2" class="hidden">
+Equilibrar la cantidad de GEI emitidos con los GEI retirados de la atmósfera.
+</div>
+
+<hr>
+
+<p>3. Pon dos medidas para reducir emisiones.</p>
+
+<textarea id="e3"></textarea>
+
+<button onclick="checkText('e3',['renovables','arboles','electrico','vegetal'],'fe3')">
+COMPROBAR
+</button>
+
+<div id="fe3" class="hidden"></div>
+
+<hr>
+
+<p>4. ¿Por qué son importantes los acuerdos entre países?</p>
+
+<textarea id="e4"></textarea>
+
+<button onclick="checkText('e4',['reducir','climático','gei','cooperar'],'fe4')">
+COMPROBAR
+</button>
+
+<div id="fe4" class="hidden"></div>
+
+<hr>
+
+<p class="score">
+Puntuación: <span id="score">0 / 0</span>
+</p>
+
+</div>
+
+</main>
+
+</body>
+</html>
